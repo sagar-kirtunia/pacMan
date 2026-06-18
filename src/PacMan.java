@@ -8,11 +8,11 @@ import javax.swing.*;
 public class PacMan extends JPanel implements ActionListener,KeyListener {
 
     
-    private int row=21;
-    private int column=22;
-    private int squareSize=32;
-    private int boardHeight=row*squareSize;
-    private int boardWidth=column*squareSize;
+    private final  int row=21;
+    private final int column=22;
+    private final int squareSize=32;
+    private final int boardHeight=row*squareSize;
+    private final int boardWidth=column*squareSize;
 
     //square wall image
     private Image wallImage;
@@ -387,21 +387,7 @@ public class PacMan extends JPanel implements ActionListener,KeyListener {
 
 
     @Override
-    public void keyPressed(KeyEvent e) {}
-    
-
-
-    @Override
-    public void keyReleased(KeyEvent e) {
-        if(gameOver){
-            loadMap();
-            resetPositions();
-            lives=3;
-            score=0;
-            gameOver=false;
-            gameLoop.start();
-        }
-        
+    public void keyPressed(KeyEvent e){
         if(e.getKeyCode()==KeyEvent.VK_UP){
             pacMan.updateDirection('U');
         }
@@ -413,6 +399,18 @@ public class PacMan extends JPanel implements ActionListener,KeyListener {
         }
         else if(e.getKeyCode()==KeyEvent.VK_RIGHT){
             pacMan.updateDirection('R');
+        }
+    }
+
+    @Override
+    public void keyReleased(KeyEvent e){
+        if (gameOver){
+            loadMap();
+            resetPositions();
+            lives = 3;
+            score = 0;
+            gameOver = false;
+            gameLoop.start();
         }
     }
 
